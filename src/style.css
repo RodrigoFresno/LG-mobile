@@ -331,3 +331,17 @@ button{ -webkit-tap-highlight-color:transparent}
   .topbar .window-controls .window-dot{width:11px!important;height:11px!important;min-width:11px!important}
   .topbar .brand{min-width:0!important}
 }
+
+
+/* Traffic lights are purely decorative: never show glyphs or close symbols */
+.topbar .window-controls .window-dot::before,
+.topbar .window-controls .window-dot::after{
+  content:none!important;
+  display:none!important;
+}
+.topbar .window-controls .window-dot.close{
+  color:transparent!important;
+  font-size:0!important;
+  text-indent:-9999px!important;
+  overflow:hidden!important;
+}
