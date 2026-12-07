@@ -296,3 +296,38 @@ button{ -webkit-tap-highlight-color:transparent}
   .window-controls{min-width:48px!important;gap:5px!important;padding:0 2px!important}
   .window-controls .window-dot{width:11px!important;height:11px!important;min-width:11px!important;flex-basis:11px!important}
 }
+
+
+/* Decorative macOS traffic lights: always grouped at the far left */
+.topbar{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+}
+.topbar .window-controls{
+  order:0!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:7px!important;
+  margin:0 13px 0 0!important;
+  padding:0!important;
+  min-width:max-content!important;
+  position:relative!important;
+}
+.topbar .window-controls .window-dot{
+  display:block!important;
+  position:static!important;
+  float:none!important;
+  flex:none!important;
+  margin:0!important;
+}
+.topbar .brand{order:1!important;flex:0 1 auto!important}
+.topbar .top-actions{order:2!important;margin-left:auto!important;flex:0 0 auto!important}
+@media(max-width:680px){
+  .topbar .window-controls{gap:5px!important;margin-right:8px!important}
+  .topbar .window-controls .window-dot{width:11px!important;height:11px!important;min-width:11px!important}
+  .topbar .brand{min-width:0!important}
+}
