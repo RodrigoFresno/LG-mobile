@@ -1,3 +1,4 @@
+import './style.css';
 const $ = (id) => document.getElementById(id);
 const lib = window.LiquidGlass;
 const LiquidGlass = lib?.LiquidGlass || lib;
