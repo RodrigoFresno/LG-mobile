@@ -26,7 +26,7 @@ const PARAM_DEFS = lib?.PARAM_DEFS || {
 const params=Object.fromEntries(Object.entries(PARAM_DEFS).map(([k,v])=>[k,v.default]));
 const stage=$('stage'), backdrop=$('backdrop'), ctx=backdrop.getContext('2d');
 let image=null,glass=null,shape='round',scale=1,panX=0,panY=0,dragState=null,zoom=1,grid=true,customPoints=[];
-let objectWidth=1080,objectHeight=1080,panX=0,panY=0,dragState=null;
+let objectWidth=1080,objectHeight=1080;
 const radius=()=>shape==='circle'||shape==='pill'?Math.min(objectWidth,objectHeight)/2:shape==='square'?0:shape==='rect'?18:Number($('radius').value);
 function path(c,w,h){if(shape==='custom'&&customPoints.length>2){c.beginPath();customPoints.forEach((p,i)=>i?c.lineTo(p.x*w,p.y*h):c.moveTo(p.x*w,p.y*h));c.closePath();}else{c.beginPath();c.roundRect(0,0,w,h,Math.min(radius(),w/2,h/2));}}
 function freshTexture(){if(!glass)return;const snap=document.createElement('canvas');snap.width=backdrop.width;snap.height=backdrop.height;snap.getContext('2d').drawImage(backdrop,0,0);glass.setBackground(snap);}
