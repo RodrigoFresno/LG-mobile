@@ -68,3 +68,7 @@
 .stage{cursor:grab;touch-action:none}
 .stage.dragging{cursor:grabbing}
 @media(max-width:680px){.stage{touch-action:none}}
+
+/* Keep the photo and Liquid Glass inside one identical silhouette */
+.stage{overflow:hidden;border-radius:84px;isolation:isolate}
+.stage>#backdrop{overflow:hidden}
