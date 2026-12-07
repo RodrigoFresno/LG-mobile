@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090a0d">
   <meta name="description" content="Glass Studio — editor de ícones com material Liquid Glass e refração em tempo real.">
   <link rel="icon" type="image/webp" sizes="192x192" href="./app-icon-192.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-192.webp">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Glass Studio — Liquid Glass</title>
 </head>
@@ -67,12 +68,10 @@
           </div>
           <div class="control" id="radiusControl"><label>Raio dos cantos <output id="radiusValue">84 px</output></label><input type="range" id="radius" min="0" max="400" value="84"></div>
           <div class="dimension-row">
-            <div class="control"><label>Largura</label><input id="width" type="number" min="100" max="900" value="520"></div>
-            <div class="control"><label>Altura</label><input id="height" type="number" min="100" max="900" value="520"></div>
+            <div class="control"><label>Largura</label><input id="width" type="number" min="100" max="4096" value="1080"></div>
+            <div class="control"><label>Altura</label><input id="height" type="number" min="100" max="4096" value="1080"></div>
           </div>
           <div class="control"><label>Escala da imagem <output id="imageScaleValue">100%</output></label><input type="range" id="imageScale" min="50" max="220" value="100"></div>
-          <div class="control"><label>Posição horizontal <output id="imageXValue">0</output></label><input type="range" id="imageX" min="-100" max="100" value="0"></div>
-          <div class="control"><label>Posição vertical <output id="imageYValue">0</output></label><input type="range" id="imageY" min="-100" max="100" value="0"></div>
         </section>
         <section class="inspector-section">
           <div class="section-title">IMAGEM DE FUNDO <span>02</span></div>

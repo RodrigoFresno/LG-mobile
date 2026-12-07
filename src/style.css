@@ -63,3 +63,8 @@
  .canvas-tools{gap:3px}.canvas-tools button{padding:0 5px}
  .stage{width:min(73vw,100%)}
 }
+
+/* Direct image positioning with pointer / touch */
+.stage{cursor:grab;touch-action:none}
+.stage.dragging{cursor:grabbing}
+@media(max-width:680px){.stage{touch-action:none}}
