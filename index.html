@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Glass Studio — editor de ícones com material Liquid Glass e refração em tempo real.">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Glass Studio</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">G</span><div><b>GLASS STUDIO</b><small>EDITOR 01 · LIQUID MATERIAL</small></div></div>
+      <div class="top-actions">
+        <span class="engine-status" id="engineStatus">INICIANDO MOTOR…</span>
+        <button class="top-btn" id="resetAll">REDEFINIR</button>
+        <button class="export-btn" id="exportPng">EXPORTAR PNG</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="leftbar">
+        <div class="panel-heading">FERRAMENTAS</div>
+        <button class="tool active" title="Selecionar" data-tool="select"><span>↖</span><small>Selecionar</small></button>
+        <button class="tool" title="Mover" data-tool="move"><span>✥</span><small>Mover</small></button>
+        <button class="tool" title="Forma livre" data-tool="free"><span>⌁</span><small>Forma livre</small></button>
+        <div class="tool-divider"></div>
+        <button class="tool" id="fitCanvas" title="Centralizar"><span>⌗</span><small>Centralizar</small></button>
+        <button class="tool" id="uploadQuick" title="Adicionar imagem"><span>▧</span><small>Imagem</small></button>
+        <input id="imageUpload" type="file" accept="image/*" hidden>
+        <div class="left-bottom"><span class="tiny-dot"></span><small>WEBGL / REALTIME</small></div>
+      </aside>
+      <section class="center">
+        <div class="canvas-toolbar">
+          <div><span class="crumb">PROJETO</span><b>Untitled Glass Icon</b></div>
+          <div class="canvas-tools">
+            <button id="addPhoto" class="add-photo-btn">＋ ADICIONAR FOTO</button>
+            <button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button>
+            <span class="separator"></span><button id="gridToggle" class="on">▦ Grade</button>
+          </div>
+        </div>
+        <div class="stage-wrap" id="stageWrap">
+          <div class="stage" id="stage"><canvas id="backdrop"></canvas></div>
+          <div class="stage-hint" id="stageHint">ADICIONE UMA IMAGEM PARA COMEÇAR</div>
+        </div>
+        <footer class="statusbar"><span id="selectionStatus">Nenhum objeto selecionado</span><span>1280 × 1280 px · PERFIL sRGB</span></footer>
+      </section>
+      <aside class="inspector">
+        <div class="inspector-tabs"><button class="selected">PROPRIEDADES</button><button>CAMADAS</button></div>
+        <section class="inspector-section">
+          <div class="section-title">FORMA DO ÍCONE <span>01</span></div>
+          <div class="shape-grid">
+            <button class="shape-choice selected" data-shape="round"><i class="shape rounded"></i><small>Arredondado</small></button>
+            <button class="shape-choice" data-shape="circle"><i class="shape circle"></i><small>Círculo</small></button>
+            <button class="shape-choice" data-shape="square"><i class="shape square"></i><small>Quadrado</small></button>
+            <button class="shape-choice" data-shape="pill"><i class="shape pill"></i><small>Botão</small></button>
+            <button class="shape-choice" data-shape="rect"><i class="shape rect"></i><small>Retângulo</small></button>
+            <button class="shape-choice" data-shape="custom"><i class="shape custom">✎</i><small>Personalizada</small></button>
+          </div>
+          <div class="control" id="radiusControl"><label>Raio dos cantos <output id="radiusValue">84 px</output></label><input type="range" id="radius" min="0" max="400" value="84"></div>
+          <div class="dimension-row">
+            <div class="control"><label>Largura</label><input id="width" type="number" min="100" max="900" value="520"></div>
+            <div class="control"><label>Altura</label><input id="height" type="number" min="100" max="900" value="520"></div>
+          </div>
+          <div class="control"><label>Escala da imagem <output id="imageScaleValue">100%</output></label><input type="range" id="imageScale" min="50" max="220" value="100"></div>
+          <div class="control"><label>Posição horizontal <output id="imageXValue">0</output></label><input type="range" id="imageX" min="-100" max="100" value="0"></div>
+          <div class="control"><label>Posição vertical <output id="imageYValue">0</output></label><input type="range" id="imageY" min="-100" max="100" value="0"></div>
+        </section>
+        <section class="inspector-section">
+          <div class="section-title">IMAGEM DE FUNDO <span>02</span></div>
+          <label class="upload-zone" for="imageUpload"><b>＋</b><span>Carregar imagem</span><small>PNG, JPG, WEBP</small></label>
+          <div class="control"><label>Enquadramento</label><select id="imageFit"><option value="cover">Preencher formato</option><option value="contain">Conter imagem</option></select></div>
+          <div class="control"><label>Fundo da mesa</label><select id="boardBg"><option value="dots">Pontos escuros</option><option value="transparent">Transparência</option><option value="dark">Cinza escuro</option></select></div>
+        </section>
+        <section class="inspector-section"><div class="section-title">MATERIAL LIQUID GLASS <span>03</span></div><div id="engineControls"></div></section>
+        <div class="inspector-foot"><span class="live-dot"></span> ALTERAÇÕES EM TEMPO REAL</div>
+      </aside>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@zerocoder1/liquid-glass@0.1.0/dist/liquid-glass.global.min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
