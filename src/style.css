@@ -267,3 +267,32 @@ button{ -webkit-tap-highlight-color:transparent}
  .top-btn,.export-btn,.canvas-tools button,.shape-choice,.tool{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
  .shape-choice:active,.tool:active{transform:scale(.97)}
 }
+
+
+/* Ensure all three macOS traffic-light controls remain visible */
+.window-controls{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  flex:0 0 auto!important;min-width:57px!important;gap:8px!important;
+  align-items:center!important;overflow:visible!important;
+}
+.window-controls .window-dot{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:13px!important;height:13px!important;min-width:13px!important;
+  flex:0 0 13px!important;border-radius:50%!important;
+}
+.window-controls .window-dot.close{
+  background:#ff5f57!important;
+  background-image:linear-gradient(180deg,#ff827a 0%,#ff5f57 100%)!important;
+  border:1px solid #e0443e!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 1px 4px rgba(0,0,0,.28)!important;
+}
+.window-controls .window-dot.minimize{
+  background:#febc2e!important;background-image:linear-gradient(180deg,#ffda6a,#febc2e)!important;
+}
+.window-controls .window-dot.maximize{
+  background:#28c840!important;background-image:linear-gradient(180deg,#70e58b,#28c840)!important;
+}
+@media(max-width:680px){
+  .window-controls{min-width:48px!important;gap:5px!important;padding:0 2px!important}
+  .window-controls .window-dot{width:11px!important;height:11px!important;min-width:11px!important;flex-basis:11px!important}
+}
